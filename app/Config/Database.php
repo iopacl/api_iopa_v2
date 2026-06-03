@@ -23,12 +23,12 @@ class Database {
         }
 
         // Obtener credenciales del .env según sucursal
-        $host = $_ENV["DB_HOST_$sucursal"];
-        $port = $_ENV["DB_PORT_$sucursal"];
-        $name = $_ENV["DB_NAME_$sucursal"];
-        $user = $_ENV["DB_USER_$sucursal"];
-        $pass = $_ENV["DB_PASS_$sucursal"];
-        $charset = $_ENV["DB_CHARSET_$sucursal"] ?? 'utf8';
+        $host       = $_ENV["DB_HOST_$sucursal"];
+        $port       = $_ENV["DB_PORT_$sucursal"];
+        $name       = $_ENV["DB_NAME_$sucursal"];
+        $user       = $_ENV["DB_USER_$sucursal"];
+        $pass       = $_ENV["DB_PASS_$sucursal"];
+        $charset    = $_ENV["DB_CHARSET_$sucursal"] ?? 'utf8';
 
         try {
             self::$instances[$sucursal] = new PDO("mysql:host=$host;port=$port;dbname=$name;charset=$charset",$user,$pass,
