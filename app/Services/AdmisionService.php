@@ -6,8 +6,8 @@ use App\Models\AdmisionModel;
 class AdmisionService {
     private AdmisionModel $model;
 
-    public function __construct() {
-        $this->model = new AdmisionModel();
+    public function __construct(string $sucursal) {
+        $this->model = new AdmisionModel($sucursal);
     }
 
     public function listar(): array {

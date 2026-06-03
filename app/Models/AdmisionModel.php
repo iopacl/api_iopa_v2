@@ -7,16 +7,12 @@ use PDO;
 class AdmisionModel {
     private PDO $db;
 
-    public function __construct() {
-        $this->db = Database::getConnection();
+    public function __construct(string $sucursal) {
+        $this->db = Database::getConnection($sucursal);
     }
 
     public function getAll(): array {
-        $stmt = $this->db->prepare("
-            SELECT id, nombre, apellido, fecha_admision, estado
-            FROM admisiones
-            ORDER BY fecha_admision DESC
-        ");
+        $stmt = $this->db->prepare("SELECT * FROM sys_config");
         $stmt->execute();
         return $stmt->fetchAll();
     }
